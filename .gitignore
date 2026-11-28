@@ -1,0 +1,12 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+
+# Exclude broken HTML wrapper saved as PDF (contains ScienceDirect session metadata)
+references/S2214716022000069 (1).pdf

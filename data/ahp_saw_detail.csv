@@ -1,0 +1,18 @@
+rank,id,nama_tempat,durasi_kunjungan_menit,rating_gmaps,jumlah_ulasan_gmaps,ln_ulasan,htm_idr,norm_rating,norm_popularitas,kontribusi_rating,kontribusi_popularitas,skor_poi
+1,17,Pasar Gede Hardjonagoro,60,4.6,25004,10.1268,0,0.92,1.0,61.33,33.33,94.67
+2,1,Pura Mangkunegaran,90,4.8,10870,9.2939,35000,0.96,0.9177,64.0,30.59,94.59
+3,11,Masjid Raya Sheikh Zeyed,60,4.7,16100,9.6866,0,0.94,0.9565,62.67,31.88,94.55
+4,12,Keraton Kasunanan Surakarta Hadiningrat,60,4.6,17037,9.7432,30000,0.92,0.9621,61.33,32.07,93.4
+5,16,Benteng Vastenburg,45,4.5,16227,9.6945,0,0.9,0.9573,60.0,31.91,91.91
+6,4,Museum Lokananta,60,4.8,3986,8.2908,0,0.96,0.8187,64.0,27.29,91.29
+7,6,Museum Private Tumurun,60,4.8,3464,8.1505,0,0.96,0.8048,64.0,26.83,90.83
+8,15,Kampung Batik Kauman,60,4.7,3321,8.1083,0,0.94,0.8007,62.67,26.69,89.36
+9,7,Monumen Pers Nasional,60,4.7,2812,7.942,0,0.94,0.7843,62.67,26.14,88.81
+10,2,Museum Keris,60,4.7,2664,7.888,10000,0.94,0.7789,62.67,25.96,88.63
+11,5,Musium Batik Danarhadi,90,4.7,2646,7.8812,40000,0.94,0.7782,62.67,25.94,88.61
+12,13,Pasar Antik Triwindu,60,4.6,3401,8.1321,0,0.92,0.803,61.33,26.77,88.1
+13,10,Taman Balekambang,60,4.5,4420,8.3941,5000,0.9,0.8289,60.0,27.63,87.63
+14,9,Solo Safari,180,4.1,21512,9.9764,49500,0.82,0.9851,54.67,32.84,87.5
+15,3,Museum Radya Pustaka,60,4.6,1364,7.2189,10000,0.92,0.7128,61.33,23.76,85.09
+16,8,Heritage Batik Keris,60,4.6,382,5.948,0,0.92,0.5874,61.33,19.58,80.91
+17,14,Kampung Batik Laweyan,90,4.6,303,5.717,0,0.92,0.5645,61.33,18.82,80.15

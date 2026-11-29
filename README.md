@@ -1,33 +1,69 @@
-# Final Project DAA — Tourist Trip Design Problem (TTDP) Kota Solo
+# Final Project DAA — Rute Wisata Solo (MCOP)
 
-Repositori ini berisi dataset, landasan regulasi, skrip pengolahan data, dan dokumentasi perumusan masalah **Multi-Constrained Orienteering Problem (MCOP)** untuk perencanaan rute wisata siang 1 hari (*solo trip*) di Kota Solo menggunakan transportasi ojek online sepeda motor.
-
----
-
-## Panduan Urutan Baca Dokumentasi (untuk Anggota Tim)
-
-Mulai baca berurutan dari folder `docs/`:
-1. [docs/tahap_1_kurasi_dataset_poi.md](./docs/tahap_1_kurasi_dataset_poi.md) — Penyaringan 17 POI wisata siang, titik awal/akhir Stasiun Solo Balapan, HTM resmi, dan durasi kunjungan tiap tempat.
-2. [docs/tahap_2_graf_jarak_dan_waktu.md](./docs/tahap_2_graf_jarak_dan_waktu.md) — Matriks jarak & waktu tempuh jalan raya OSRM, pemilihan satu moda konsisten (ojol motor), dan asumsi waktu tempuh.
-3. [docs/tahap_3_skor_poi_ahp_saw.md](./docs/tahap_3_skor_poi_ahp_saw.md) — Perhitungan skor daya tarik tempat wisata (`skor_poi`) menggunakan AHP dan SAW.
-4. [docs/tahap_4_biaya_kunjungan_ojol.md](./docs/tahap_4_biaya_kunjungan_ojol.md) — Perhitungan ongkos ojol (Kepmenhub KP 667/2022 + Perpres 27/2026) dan total *Visit Cost*.
-5. [docs/tahap_5_perumusan_masalah_ttdp.md](./docs/tahap_5_perumusan_masalah_ttdp.md) — Bentuk akhir model matematika, tujuan optimasi, syarat kelayakan rute, dan batasan masalah.
+Repositori tugas akhir mata kuliah **Desain dan Analisis Algoritma (DAA)**.  
+Studi kasus: mencari rute wisata siang 1 hari di Kota Solo dengan model **Multi-Constrained Orienteering Problem (MCOP)** menggunakan transportasi ojol sepeda motor.
 
 ---
 
-## Struktur Folder
+## 📌 Ringkasan Masalah (Singkat & Jelas)
 
-- `data/`
-  - `ttdp_nodes.csv`: Tabel utama 18 titik (`0` = Stasiun Solo Balapan, `1..17` = 17 POI) lengkap dengan koordinat, HTM, durasi kunjungan, `skor_poi`, dan tautan sumber.
-  - `ttdp_edges.csv`: Daftar 306 jalur perpindahan berarah antar-titik beserta jarak, waktu tempuh, ongkos ojol, HTM tujuan, dan *Visit Cost*.
-  - `ttdp_distance_matrix_km.csv`: Matriks jarak jalan raya $18 \times 18$ (km).
-  - `ttdp_duration_matrix_min.csv`: Matriks waktu tempuh berkendara $18 \times 18$ (menit).
-  - `ttdp_accom_cost_matrix_idr.csv`: Matriks ongkos ojol $18 \times 18$ (Rupiah).
-  - `ttdp_visit_cost_matrix_idr.csv`: Matriks total biaya langkah $\text{Ongkos Ojol} + \text{HTM}$ $18 \times 18$ (Rupiah).
-  - `ahp_saw_detail.csv`: Rincian nilai normalisasi dan peringkat `skor_poi` ke-17 POI.
-  - `dataset.csv` & `wisata_solo.csv`: Data mentah awal dari Dinas Pariwisata Kota Surakarta sebelum penyaringan.
-- `references/`: Dokumen regulasi resmi tarif ojol (Kepmenhub KP 667/2022, KP 1001/2022, Perpres 27/2026) dan literatur kajian TTDP.
-- `src/`
-  - `data_prep/`: Skrip pengolahan dan verifikasi dataset (`compute_poi_scores.py`, `verify_ttdp_dataset.py`).
-  - `core/`: Loader data MCOP, validator kelayakan rute, dan utilitas benchmark (Python murni).
-  - `algorithm/greedy/`: Implementasi 4 varian algoritma Greedy (`by_score`, `by_time`, `by_cost`, `by_combined`).
+* **Titik Awal & Akhir (Depot)**: Stasiun Solo Balapan (`Node 0`).
+* **Kandidat Wisata**: 17 POI wisata siang di Solo (`Node 1–17`).
+* **Batasan (Constraints)**:
+  1. **Waktu Maksimal ($T_{\max}$)**: 480 menit (8 jam, jam 08.00–16.00).
+  2. **Biaya Maksimal ($B_{\max}$)**: Rp100.000 (gabungan ongkos ojol + tiket masuk HTM).
+* **Target Optimasi**:
+  1. Utama: **Maksimalkan total skor daya tarik ($Z_1$)**.
+  2. Sekunder (jika skor seri): Minimalkan total biaya ($Z_2$), lalu minimalkan total waktu ($Z_3$).
+
+---
+
+## 👥 Tiga Pendekatan Algoritma yang Dibandingkan
+
+1. **Greedy (4 Varian)**:
+   * `Greedy-Score`: Pilih tempat dengan skor tertinggi.
+   * `Greedy-Time`: Pilih skor per menit tambahan terbaik.
+   * `Greedy-Cost`: Pilih skor per Rupiah biaya terbaik.
+   * `Greedy-Combined`: Seimbang antara efisiensi waktu dan biaya.
+2. **Held-Karp (Dynamic Programming + Bitmask)**: Solusi optimal eksak menggunakan pemangkasan dominasi Pareto.
+3. **Brute Force (DFS Pruning)**: Penelusuran seluruh kemungkinan rute layak untuk pembuktian solusi optimal.
+
+> **Aturan Kode**: Dibuat dalam **Python murni** (tanpa dependensi eksternal/optimizer) agar pengukuran performa transparan dan adil saat diuji di kontainer Linux LXC yang sama.
+
+---
+
+## 🚀 Panduan Cepat untuk Anggota Tim
+
+### 1. Di Mana Draf Laporan?
+Baca bab metodologi lengkap yang sudah disesuaikan dengan template jurnal Polinema (JIP) di:
+📄 **[`reports/draft_bab2_metode.md`](./reports/draft_bab2_metode.md)**
+
+### 2. Di Mana Data yang Dipakai?
+Semua data siap pakai ada di folder **`data/`**:
+* `ttdp_nodes.csv`: Data 18 titik (depot + 17 POI) beserta skor, HTM, dan durasi kunjungan.
+* `ttdp_distance_matrix_km.csv`: Matriks jarak antar-titik (km).
+* `ttdp_duration_matrix_min.csv`: Matriks waktu tempuh antar-titik (menit).
+* `ttdp_visit_cost_matrix_idr.csv`: Matriks biaya perpindahan (ongkos ojol + HTM tujuan).
+
+### 3. Cara Menjalankan Kode Algoritma
+Pastikan berada di root direktori project, lalu jalankan:
+
+```bash
+# Menjalankan benchmark 4 varian Greedy
+python src/algorithm/greedy/run_greedy.py
+```
+
+---
+
+## 📁 Struktur Direktori
+
+```text
+├── data/          # Matriks jarak, waktu tempuh, biaya, dan tabel POI
+├── docs/          # Catatan tahapan persiapan data & dasar matematika
+├── references/    # Regulasi resmi (Kepmenhub tarif ojol) & paper rujukan
+├── reports/       # Draf naskah laporan Bab 2 & template jurnal JIP
+└── src/
+    ├── core/      # Loader dataset & validator kelayakan rute
+    ├── data_prep/ # Skrip pembuatan skor AHP-SAW & verifikasi dataset
+    └── algorithm/ # Implementasi algoritma (greedy, dp, brute force)
+```

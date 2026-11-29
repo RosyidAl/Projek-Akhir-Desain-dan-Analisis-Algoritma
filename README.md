@@ -27,6 +27,7 @@ Mulai baca berurutan dari folder `docs/`:
   - `ahp_saw_detail.csv`: Rincian nilai normalisasi dan peringkat `skor_poi` ke-17 POI.
   - `dataset.csv` & `wisata_solo.csv`: Data mentah awal dari Dinas Pariwisata Kota Surakarta sebelum penyaringan.
 - `references/`: Dokumen regulasi resmi tarif ojol (Kepmenhub KP 667/2022, KP 1001/2022, Perpres 27/2026) dan literatur kajian TTDP.
-- `scripts/`
-  - `compute_poi_scores.py`: Menghitung ulang skor AHP-SAW, matriks biaya ojol, dan memperbarui seluruh file CSV turunan.
-  - `verify_ttdp_dataset.py`: Memeriksa keutuhan seluruh file CSV, rumus biaya, rumus skor, tautan sumber, dan kelengkapan dokumentasi (`0 errors`).
+- `src/`
+  - `data_prep/`: Skrip pengolahan dan verifikasi dataset (`compute_poi_scores.py`, `verify_ttdp_dataset.py`).
+  - `core/`: Loader data MCOP, validator kelayakan rute, dan utilitas benchmark (Python murni).
+  - `algorithm/greedy/`: Implementasi 4 varian algoritma Greedy (`by_score`, `by_time`, `by_cost`, `by_combined`).

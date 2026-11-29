@@ -6,7 +6,7 @@ import os
 import re
 import sys
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATASET_CSV = os.path.join(BASE_DIR, "data", "dataset.csv")
 WISATA_CSV = os.path.join(BASE_DIR, "data", "wisata_solo.csv")
 NODES_CSV = os.path.join(BASE_DIR, "data", "ttdp_nodes.csv")

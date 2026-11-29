@@ -20,7 +20,7 @@ from typing import Any
 
 import numpy as np
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NODES_CSV = os.path.join(BASE_DIR, "data", "ttdp_nodes.csv")
 DIST_CSV = os.path.join(BASE_DIR, "data", "ttdp_distance_matrix_km.csv")
 EDGES_CSV = os.path.join(BASE_DIR, "data", "ttdp_edges.csv")

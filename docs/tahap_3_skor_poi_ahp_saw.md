@@ -1,6 +1,6 @@
 # Tahap 3: Perhitungan Skor Daya Tarik Tempat Wisata (`skor_poi`)
 
-File hasil tahap ini: kolom `skor_poi` pada [ttdp_nodes.csv](../data/ttdp_nodes.csv) dan rincian perhitungan pada [ahp_saw_detail.csv](../data/ahp_saw_detail.csv) (dihasilkan oleh [compute_poi_scores.py](../scripts/compute_poi_scores.py)).
+File hasil tahap ini: kolom `skor_poi` pada [ttdp_nodes.csv](../data/ttdp_nodes.csv) dan rincian perhitungan pada [ahp_saw_detail.csv](../data/ahp_saw_detail.csv) (dihasilkan oleh [compute_poi_scores.py](../src/data_prep/compute_poi_scores.py)).
 
 ---
 

@@ -20,7 +20,7 @@
 
 ## 2. Tabel Perbandingan Utama (Siap untuk Bagian *Results*)
 
-| Algoritma | POI | Skor ($Z_1$) | Gap $Z_1$ | Biaya ($Z_2$) | Waktu ($Z_3$) | Pengujian | Median (ms) | Min-Max (ms) | Memori Puncak | Metrik Bebas-Perangkat | Valid |
+| Algoritma | POI | Skor ($Z_1$) | Gap $Z_1$ | Biaya ($Z_2$) | Waktu ($Z_3$) | Pengujian | Median (ms) | Min-Max (ms) | Memori Puncak | Metrik Machine-Independent | Valid |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
 | **Greedy-Score** | 4 | 375.72 | 41.42% | Rp 90.000 | 273.72 m | 5 x 1.000 | 0.03892 | 0.0389-0.0394 | 1.32 KB | 75 evaluasi kandidat | OK |
 | **Greedy-Time** | 5 | 465.36 | 27.45% | Rp 98.000 | 305.99 m | 5 x 1.000 | 0.04989 | 0.0492-0.0521 | 1.80 KB | 87 evaluasi kandidat | OK |
@@ -74,7 +74,7 @@ Setiap varian diukur sebanyak **5 kali x 1.000 iterasi** (ditambah 1 kali ekseku
 - **Performa (`5` pengukuran x `1` iterasi + `tracemalloc` terpisah)**:
   - Median: `300.54 ms` (`296.25-307.66 ms`)
   - Memori Puncak: `8,739.40 KB` (`8.53 MB`)
-- **Metrik Bebas-Perangkat (DP)**:
+- **Metrik Machine-Independent (DP)**:
   - Total state terbentuk (layer 0-7): `29,717`
   - Percobaan perluasan transisi (`attempted_extensions`): `439,824`
   - Label diterima termasuk penggantian: `71,068`
@@ -91,7 +91,7 @@ Setiap varian diukur sebanyak **5 kali x 1.000 iterasi** (ditambah 1 kali ekseku
 - **Performa (`3` pengukuran x `1` iterasi + `tracemalloc` terpisah)**:
   - Median: `15,010.97 ms` (`15,009.41-15,052.22 ms`)
   - Memori Puncak: `3.55 KB`
-- **Metrik Bebas-Perangkat (DFS)**:
+- **Metrik Machine-Independent (DFS)**:
   - Rute parsial dievaluasi: `3,537,883`
   - Pemeriksaan kelayakan Eq. 16: `36,945,711`
 - **Rute Optimal**: `[0, 11, 4, 6, 15, 17, 16, 7, 0]` (identik 100% dengan Held-Karp)

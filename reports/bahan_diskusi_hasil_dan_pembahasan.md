@@ -37,7 +37,7 @@
 
 ### 1.4. *Space-Time Trade-off* Antar-Tiga Paradigma Algoritma
 - **Temuan** (rujuk `result/figures/fig2_spacetime_tradeoff.png`):
-  - **Greedy (4 varian):** Median `0,0389–0,0699 ms` (`75–108` evaluasi), memori puncak `1,32–1,88 KB` — tercepat dan paling ringan, tetapi tanpa jaminan optimalitas.
+  - **Greedy (4 varian):** Median `0,0389–0,0687 ms` (`75–108` evaluasi), memori puncak `1,32–1,88 KB` — tercepat dan paling ringan, tetapi tanpa jaminan optimalitas.
   - **Held-Karp (DP Bitmask + Pareto):** Median **`300,54 ms`** (`296,25–307,66 ms`; `29.717` state, `439.824` transisi, puncak `22.023` label pada dua layer aktif), memori puncak **`8.739,40 KB` (`8,53 MB`)** — optimal terjamin.
   - **Brute Force (DFS Pruning):** Median **`15.010,97 ms`** (`15.009,41–15.052,22 ms`; `3.537.883` rute parsial, `36.945.711` cek Eq. 16), memori puncak **`3,55 KB`** — optimal terjamin.
 - **Makna Ilmiah:** Terjadi *space-time trade-off* yang sangat kontras antara kedua algoritma eksak:

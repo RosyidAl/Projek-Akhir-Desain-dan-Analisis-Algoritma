@@ -162,7 +162,7 @@ $$\text{Gap} = \frac{Z_1^* - Z_1^{\text{Greedy}}}{Z_1^*} \times 100\% \tag{17}$$
    - **Held-Karp:** dijalankan 5 kali dan diambil nilai mediannya.
    - **Brute Force:** dijalankan 1 kali penuh apabila durasi melebihi skala menit (atau 3 kali dengan nilai median bila selesai dalam hitungan detik).
 
-   Sesuai praktik baik penelitian optimasi agar perbandingan tidak bergantung sepenuhnya pada spesifikasi mesin (Kendall et al., 2016), waktu eksekusi didampingi metrik beban kerja yang tidak bergantung pada spesifikasi perangkat (*machine-independent*), yaitu jumlah evaluasi kandidat pada Greedy, jumlah state dan transisi pada Held-Karp, serta jumlah rute parsial yang dievaluasi pada Brute Force. Penggunaan memori puncak dicatat melalui modul standar `tracemalloc`, dan seluruh rute keluaran diverifikasi ulang terhadap Persamaan (11) hingga (15) sebelum dianalisis.
+   Sesuai praktik baik penelitian optimasi agar perbandingan tidak bergantung sepenuhnya pada spesifikasi mesin (Kendall et al., 2016), waktu eksekusi didampingi metrik bebas-perangkat (*machine-independent*), yaitu jumlah evaluasi kandidat pada Greedy, jumlah state dan transisi pada Held-Karp, serta jumlah rute parsial yang dievaluasi pada Brute Force. Penggunaan memori puncak dicatat melalui modul standar `tracemalloc`, dan seluruh rute keluaran diverifikasi ulang terhadap Persamaan (11) hingga (15) sebelum dianalisis.
 
 ---
 

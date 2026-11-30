@@ -1,0 +1,9 @@
+Benchmark Brute Force MCOP Wisata Solo (DFS + pemangkasan)
+Protokol waktu: 3 pengukuran x 1 iterasi (median/min/max)
+
+T_max |    B_max |  n | POI | Skor Z1 |   Biaya Z2 | Waktu Z3 | Rute parsial |   Cek Eq.16 | Median (ms) |      Min-Max (ms) |  Mem (KB) | Valid
+------------------------------------------------------------------------------------------------------------------------------------------------
+  480 |  100,000 | 17 |   7 |  641.42 | Rp  88,000 | 425.97 m |    3,537,883 |  36,945,711 |    15010.97 | 15009.41-15052.22 |      3.55 | OK   
+
+Rute optimal: [0, 11, 4, 6, 15, 17, 16, 7, 0]
+  Stasiun Solo Balapan -> Masjid Raya Sheikh Zeyed -> Museum Lokananta -> Museum Private Tumurun -> Kampung Batik Kauman -> Pasar Gede Hardjonagoro -> Benteng Vastenburg -> Monumen Pers Nasional -> Stasiun Solo Balapan

@@ -69,7 +69,7 @@ class SolverTests(unittest.TestCase):
         self.assertEqual(solve(p)['status'], 'infeasible')
 
     def test_supplied_csv_subset(self):
-        folder = Path(os.environ.get('TTDP_DATA_DIR', str(Path(__file__).resolve().parents[1] / 'data')))
+        folder = Path(os.environ.get('TTDP_DATA_DIR', str(Path(__file__).resolve().parents[3] / 'data')))
         p = load_problem(folder, 100000, '360', [1, 2, 3, 4, 5, 6])
         result = solve(p)
         expected = exhaustive(p)

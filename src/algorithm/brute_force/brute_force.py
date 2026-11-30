@@ -17,9 +17,9 @@ class BruteForceStats:
     max_depth: int = 0
 
 
-def _key(score: float, cost: int, time_min: float) -> tuple[int, int, int]:
-    """Kunci perbandingan: skor lebih tinggi, lalu biaya lebih rendah, lalu waktu lebih singkat."""
-    return (round(score * 100), -cost, -round(time_min * 100))
+def _key(score_scaled: int, cost: int, time_scaled: int) -> tuple[int, int, int]:
+    """Kunci perbandingan eksak: skor lebih tinggi, lalu biaya lebih rendah, lalu waktu lebih singkat."""
+    return (score_scaled, -cost, -time_scaled)
 
 
 def solve_brute_force_with_stats(
@@ -33,29 +33,30 @@ def solve_brute_force_with_stats(
         raise ValueError(f"n_pois harus di antara 0 dan {total}, diberikan {n_pois}.")
 
     candidates = list(range(1, n + 1))
-    tt = instance.travel_time_min
+    tt = instance.travel_time_scaled
+    vd = instance.visit_duration_scaled
+    scores = instance.scores_scaled
     visit = instance.visit_cost_idr
-    pois = instance.pois
     stats = BruteForceStats()
 
     visited = [False] * instance.n_nodes
     path: list[int] = [DEPOT_ID]
     best_route: list[int] = [DEPOT_ID, DEPOT_ID]
-    best_key = _key(0.0, visit[DEPOT_ID][DEPOT_ID], 0.0)
+    best_key = _key(0, visit[DEPOT_ID][DEPOT_ID], 0)
 
-    def dfs(current: int, elapsed: float, spent: int, score: float) -> None:
+    def dfs(current: int, elapsed_scaled: int, spent: int, score_scaled: int) -> None:
         nonlocal best_key, best_route
         for cand in candidates:
             if visited[cand]:
                 continue
             stats.feasibility_checks += 1
-            if not instance.can_visit(current, cand, elapsed, spent):
+            if not instance.can_visit_scaled(current, cand, elapsed_scaled, spent):
                 stats.pruned_branches += 1
                 continue
 
-            new_elapsed = elapsed + tt[current][cand] + pois[cand].visit_duration_min
+            new_elapsed = elapsed_scaled + tt[current][cand] + vd[cand]
             new_spent = spent + visit[current][cand]
-            new_score = score + pois[cand].score
+            new_score = score_scaled + scores[cand]
 
             visited[cand] = True
             path.append(cand)
@@ -76,7 +77,7 @@ def solve_brute_force_with_stats(
             path.pop()
             visited[cand] = False
 
-    dfs(DEPOT_ID, 0.0, 0, 0.0)
+    dfs(DEPOT_ID, 0, 0, 0)
 
     total_score, total_cost, total_time = instance.evaluate_route(best_route)
     errors = instance.validate_route(best_route)

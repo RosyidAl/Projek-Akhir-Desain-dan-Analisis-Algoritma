@@ -1,0 +1,21 @@
+Benchmark Held-Karp MCOP Wisata Solo (DP Bitmask + Pareto Frontier)
+Protokol waktu: 5 pengukuran x 1 iterasi (median/min/max) + tracemalloc terpisah (Johnson 2002; McGeoch 2012)
+
+T_max         : 480 menit
+B_max         : Rp100,000
+Status        : optimal
+Jumlah POI    : 7
+Skor Z1       : 641.42
+Biaya Z2      : Rp88,000
+Waktu Z3      : 425.97 m (travel 20.97 m + visit 405.00 m)
+Median (ms)   : 300.54
+Min-Max (ms)  : 296.25-307.66
+Mem (KB)      : 8739.40 KB (8.53 MB)
+Valid (Eq11-15): OK
+Attempted ext : 439,824
+Accepted lbl  : 71,068
+Max lbl/state : 6
+Peak adj lbl  : 22,023
+Total states  : 29,717
+Rute optimal  : [0, 11, 4, 6, 15, 17, 16, 7, 0]
+  Stasiun Solo Balapan -> Masjid Raya Sheikh Zeyed -> Museum Lokananta -> Museum Private Tumurun -> Kampung Batik Kauman -> Pasar Gede Hardjonagoro -> Benteng Vastenburg -> Monumen Pers Nasional -> Stasiun Solo Balapan

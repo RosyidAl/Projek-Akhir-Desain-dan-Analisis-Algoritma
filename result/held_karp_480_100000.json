@@ -1,0 +1,196 @@
+{
+  "algorithm": "Held-Karp adaptation for MCOP with Pareto labels",
+  "status": "optimal",
+  "optimal_for": "Input rounded values; total time/budget constraints; no time windows",
+  "objective_order": [
+    "max_score",
+    "min_cost",
+    "min_time"
+  ],
+  "budget_idr": 100000,
+  "max_minutes": 480.0,
+  "candidate_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "runtime_seconds": 0.29722253093495965,
+  "stats": {
+    "attempted_extensions": 439824,
+    "accepted_labels_including_replacements": 71068,
+    "max_labels_per_state": 6,
+    "peak_labels_in_adjacent_layers": 22023,
+    "layers": [
+      {
+        "visited_count": 0,
+        "states": 1,
+        "labels": 1
+      },
+      {
+        "visited_count": 1,
+        "states": 17,
+        "labels": 17
+      },
+      {
+        "visited_count": 2,
+        "states": 258,
+        "labels": 258
+      },
+      {
+        "visited_count": 3,
+        "states": 1603,
+        "labels": 1796
+      },
+      {
+        "visited_count": 4,
+        "states": 5540,
+        "labels": 6942
+      },
+      {
+        "visited_count": 5,
+        "states": 7472,
+        "labels": 9862
+      },
+      {
+        "visited_count": 6,
+        "states": 9576,
+        "labels": 12161
+      },
+      {
+        "visited_count": 7,
+        "states": 5250,
+        "labels": 6816
+      }
+    ]
+  },
+  "route_ids": [
+    0,
+    11,
+    4,
+    6,
+    15,
+    17,
+    16,
+    7,
+    0
+  ],
+  "route_names": [
+    "Stasiun Solo Balapan",
+    "Masjid Raya Sheikh Zeyed",
+    "Museum Lokananta",
+    "Museum Private Tumurun",
+    "Kampung Batik Kauman",
+    "Pasar Gede Hardjonagoro",
+    "Benteng Vastenburg",
+    "Monumen Pers Nasional",
+    "Stasiun Solo Balapan"
+  ],
+  "selected_poi_ids": [
+    11,
+    4,
+    6,
+    15,
+    17,
+    16,
+    7
+  ],
+  "poi_count": 7,
+  "total_score": 641.42,
+  "total_cost_idr": 88000,
+  "total_duration_min": 425.97,
+  "legs": [
+    {
+      "from_id": 0,
+      "to_id": 11,
+      "travel_min": 2.7,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 11,
+      "to_id": 4,
+      "travel_min": 4.65,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 4,
+      "to_id": 6,
+      "travel_min": 4.42,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 6,
+      "to_id": 15,
+      "travel_min": 2.19,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 15,
+      "to_id": 17,
+      "travel_min": 1.7,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 17,
+      "to_id": 16,
+      "travel_min": 0.96,
+      "visit_min": 45.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 16,
+      "to_id": 7,
+      "travel_min": 2.74,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 7,
+      "to_id": 0,
+      "travel_min": 1.61,
+      "visit_min": 0.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    }
+  ],
+  "total_travel_min": 20.97,
+  "total_visit_min": 405.0,
+  "input_sha256": {
+    "ttdp_nodes.csv": "7763c22687f188f59f48529cdbe6858f47c432003e2bb89a3557c77faab411dd",
+    "ttdp_visit_cost_matrix_idr.csv": "28c2eac1d69707b915602882deccd66747ca50e97cb963cfbb4cf07394c3d254",
+    "ttdp_duration_matrix_min.csv": "2b5aa986762fe2aaa7f27d0031beab25756423e02cc923850fa5024daac9b518"
+  }
+}

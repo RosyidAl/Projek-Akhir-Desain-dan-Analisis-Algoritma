@@ -1,0 +1,19 @@
+Solo MCOP Greedy Benchmark | T_max=480 min | B_max=Rp100,000
+Timing protocol: 5 measurements x 1,000 iterations (median/min/max, McGeoch 2012)
+
+Varian           | POI | Skor Z1 |   Biaya Z2 | Waktu Z3 | Eval | Median (ms) |    Min-Max (ms) | Mem (KB) | Valid
+------------------------------------------------------------------------------------------------------------------
+Greedy-Score     |   4 |  375.72 | Rp  90,000 | 273.72 m |   75 |     0.03892 | 0.0389-0.0394   |     1.32 | OK   
+Greedy-Time      |   5 |  465.36 | Rp  98,000 | 305.99 m |   87 |     0.04989 | 0.0492-0.0521   |     1.80 | OK   
+Greedy-Cost      |   7 |  641.42 | Rp  88,000 | 435.21 m |  108 |     0.06087 | 0.0608-0.0619   |     1.86 | OK   
+Greedy-Combined  |   7 |  640.16 | Rp  89,500 | 431.89 m |  108 |     0.06866 | 0.0684-0.0704   |     1.88 | OK   
+
+Detail Urutan Rute:
+- Greedy-Score     [0, 17, 1, 11, 16, 0]
+  Stasiun Solo Balapan -> Pasar Gede Hardjonagoro -> Pura Mangkunegaran -> Masjid Raya Sheikh Zeyed -> Benteng Vastenburg -> Stasiun Solo Balapan
+- Greedy-Time      [0, 16, 17, 12, 11, 6, 0]
+  Stasiun Solo Balapan -> Benteng Vastenburg -> Pasar Gede Hardjonagoro -> Keraton Kasunanan Surakarta Hadiningrat -> Masjid Raya Sheikh Zeyed -> Museum Private Tumurun -> Stasiun Solo Balapan
+- Greedy-Cost      [0, 17, 11, 16, 6, 15, 7, 4, 0]
+  Stasiun Solo Balapan -> Pasar Gede Hardjonagoro -> Masjid Raya Sheikh Zeyed -> Benteng Vastenburg -> Museum Private Tumurun -> Kampung Batik Kauman -> Monumen Pers Nasional -> Museum Lokananta -> Stasiun Solo Balapan
+- Greedy-Combined  [0, 16, 17, 11, 6, 7, 4, 13, 0]
+  Stasiun Solo Balapan -> Benteng Vastenburg -> Pasar Gede Hardjonagoro -> Masjid Raya Sheikh Zeyed -> Museum Private Tumurun -> Monumen Pers Nasional -> Museum Lokananta -> Pasar Antik Triwindu -> Stasiun Solo Balapan

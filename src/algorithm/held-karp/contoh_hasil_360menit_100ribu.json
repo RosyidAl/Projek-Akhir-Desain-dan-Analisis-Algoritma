@@ -1,0 +1,179 @@
+{
+  "algorithm": "Held-Karp adaptation for MCOP with Pareto labels",
+  "status": "optimal",
+  "optimal_for": "Input rounded values; total time/budget constraints; no time windows",
+  "objective_order": [
+    "max_score",
+    "min_cost",
+    "min_time"
+  ],
+  "budget_idr": 100000,
+  "max_minutes": 360.0,
+  "candidate_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "runtime_seconds": 0.22852309999984755,
+  "stats": {
+    "attempted_extensions": 238487,
+    "accepted_labels_including_replacements": 32301,
+    "max_labels_per_state": 5,
+    "peak_labels_in_adjacent_layers": 16804,
+    "layers": [
+      {
+        "visited_count": 0,
+        "states": 1,
+        "labels": 1
+      },
+      {
+        "visited_count": 1,
+        "states": 17,
+        "labels": 17
+      },
+      {
+        "visited_count": 2,
+        "states": 258,
+        "labels": 258
+      },
+      {
+        "visited_count": 3,
+        "states": 1603,
+        "labels": 1796
+      },
+      {
+        "visited_count": 4,
+        "states": 5540,
+        "labels": 6942
+      },
+      {
+        "visited_count": 5,
+        "states": 7472,
+        "labels": 9862
+      },
+      {
+        "visited_count": 6,
+        "states": 54,
+        "labels": 54
+      }
+    ]
+  },
+  "route_ids": [
+    0,
+    11,
+    17,
+    16,
+    13,
+    6,
+    7,
+    0
+  ],
+  "route_names": [
+    "Stasiun Solo Balapan",
+    "Masjid Raya Sheikh Zeyed",
+    "Pasar Gede Hardjonagoro",
+    "Benteng Vastenburg",
+    "Pasar Antik Triwindu",
+    "Museum Private Tumurun",
+    "Monumen Pers Nasional",
+    "Stasiun Solo Balapan"
+  ],
+  "selected_poi_ids": [
+    11,
+    17,
+    16,
+    13,
+    6,
+    7
+  ],
+  "poi_count": 6,
+  "total_score": 548.87,
+  "total_cost_idr": 77000,
+  "total_duration_min": 358.83,
+  "legs": [
+    {
+      "from_id": 0,
+      "to_id": 11,
+      "travel_min": 2.7,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 11,
+      "to_id": 17,
+      "travel_min": 3.33,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 17,
+      "to_id": 16,
+      "travel_min": 0.96,
+      "visit_min": 45.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 16,
+      "to_id": 13,
+      "travel_min": 2.45,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 13,
+      "to_id": 6,
+      "travel_min": 1.83,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 6,
+      "to_id": 7,
+      "travel_min": 0.95,
+      "visit_min": 60.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    },
+    {
+      "from_id": 7,
+      "to_id": 0,
+      "travel_min": 1.61,
+      "visit_min": 0.0,
+      "transport_cost_idr": 11000,
+      "ticket_idr": 0,
+      "visit_cost_idr": 11000
+    }
+  ],
+  "total_travel_min": 13.83,
+  "total_visit_min": 345.0,
+  "input_sha256": {
+    "ttdp_nodes.csv": "d27edd2a7dcef4122ee92f660cf35a9901bc2b0a35a8a1af6c485fc06f8a5d68",
+    "ttdp_visit_cost_matrix_idr.csv": "c53ae53a2ab48e391400c904cada457c071b54e5f1fbf90c5d87f2561a3ad390",
+    "ttdp_duration_matrix_min.csv": "4d29dc451a767db2dd905411999349020c177e5c2e2b83df00bd300e389ee44d"
+  }
+}

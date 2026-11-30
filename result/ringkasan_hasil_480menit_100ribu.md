@@ -20,14 +20,14 @@
 
 ## 2. Tabel Perbandingan Utama (Siap untuk Bagian *Results*)
 
-| Algoritma | POI | Skor ($Z_1$) | Gap $Z_1$ | Biaya ($Z_2$) | Waktu ($Z_3$) | Median (ms) | Min-Max (ms) | Memori Puncak | Metrik Bebas-Perangkat | Valid |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
-| **Greedy-Score** | 4 | 375.72 | 41.42% | Rp 90.000 | 273.72 m | 0.03893 | 0.0388-0.0394 | 1.32 KB | 75 evaluasi kandidat | OK |
-| **Greedy-Time** | 5 | 465.36 | 27.45% | Rp 98.000 | 305.99 m | 0.04866 | 0.0481-0.0489 | 1.80 KB | 87 evaluasi kandidat | OK |
-| **Greedy-Cost** | 7 | 641.42 | 0.00% | Rp 88.000 | 435.21 m | 0.05924 | 0.0585-0.0596 | 1.86 KB | 108 evaluasi kandidat | OK |
-| **Greedy-Combined** | 7 | 640.16 | 0.20% | Rp 89.500 | 431.89 m | 0.06987 | 0.0689-0.0727 | 1.88 KB | 108 evaluasi kandidat | OK |
-| **Held-Karp (DP + Pareto)** | 7 | **641.42** | **0.00%** | **Rp 88.000** | **425.97 m** | **300.54** | 296.25-307.66 | **8,739.40 KB** *(8.53 MB)* | 29,717 state; 439,824 transisi; 22,023 label puncak | OK |
-| **Brute Force (DFS Pruning)** | 7 | **641.42** | **0.00%** | **Rp 88.000** | **425.97 m** | **15,010.97** | 15,009.41-15,052.22 | **3.55 KB** | 3,537,883 rute parsial; 36,945,711 cek Eq. 16 | OK |
+| Algoritma | POI | Skor ($Z_1$) | Gap $Z_1$ | Biaya ($Z_2$) | Waktu ($Z_3$) | Pengujian | Median (ms) | Min-Max (ms) | Memori Puncak | Beban Kerja (Independen Perangkat) | Valid |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **Greedy-Score** | 4 | 375.72 | 41.42% | Rp 90.000 | 273.72 m | 5 x 1.000 | 0.03893 | 0.0388-0.0394 | 1.32 KB | 75 evaluasi kandidat | OK |
+| **Greedy-Time** | 5 | 465.36 | 27.45% | Rp 98.000 | 305.99 m | 5 x 1.000 | 0.04866 | 0.0481-0.0489 | 1.80 KB | 87 evaluasi kandidat | OK |
+| **Greedy-Cost** | 7 | 641.42 | 0.00% | Rp 88.000 | 435.21 m | 5 x 1.000 | 0.05924 | 0.0585-0.0596 | 1.86 KB | 108 evaluasi kandidat | OK |
+| **Greedy-Combined** | 7 | 640.16 | 0.20% | Rp 89.500 | 431.89 m | 5 x 1.000 | 0.06987 | 0.0689-0.0727 | 1.88 KB | 108 evaluasi kandidat | OK |
+| **Held-Karp (DP + Pareto)** | 7 | **641.42** | **0.00%** | **Rp 88.000** | **425.97 m** | 5 x 1 | **300.54** | 296.25-307.66 | **8,739.40 KB** *(8.53 MB)* | 29,717 state; 439,824 transisi; 22,023 label puncak | OK |
+| **Brute Force (DFS Pruning)** | 7 | **641.42** | **0.00%** | **Rp 88.000** | **425.97 m** | 3 x 1 | **15,010.97** | 15,009.41-15,052.22 | **3.55 KB** | 3,537,883 rute parsial; 36,945,711 cek Eq. 16 | OK |
 
 > **Catatan *Optimality Gap* (Eq. 17):** Nilai Gap mengukur selisih relatif terhadap tujuan utama $Z_1^*$. Meskipun `Greedy-Cost` mencapai Gap $Z_1 = 0.00\%$ ($641.42$) dan biaya $Z_2 = \text{Rp }88.000$, urutan kunjungannya lebih lambat `9.24` menit dibandingkan rute optimal hasil pemecah seri Held-Karp dan Brute Force (`435.21` m vs `425.97` m).
 
@@ -36,6 +36,12 @@
 ## 3. Detail Hasil Masing-Masing Algoritma
 
 ### 3.1. Greedy (4 Varian)
+Setiap varian diukur sebanyak **5 kali x 1.000 iterasi** (ditambah 1 kali eksekusi terpisah untuk `tracemalloc`).
+- `Greedy-Score`: memilih skor $S_j$ tertinggi.
+- `Greedy-Time`: memilih rasio skor per menit $S_j / (t_{ij} + c_j)$ tertinggi.
+- `Greedy-Cost`: memilih rasio skor per Rupiah $S_j / \text{VC}_{ij}$ tertinggi.
+- `Greedy-Combined`: **kombinasi efisiensi waktu dan biaya sekaligus** yang dinormalisasi terhadap batas masing-masing, yaitu $S_j / \left((t_{ij} + c_j)/T_{\max} + \text{VC}_{ij}/B_{\max}\right)$.
+
 1. **Greedy-Score**
    - **Metrik**: 4 POI | $Z_1 = 375.72$ (Gap `41.42%`) | $Z_2 = \text{Rp }90.000$ | $Z_3 = 273.72$ m | `75` evaluasi
    - **Performa**: Median `0.03893 ms` (`0.0388-0.0394 ms`), Memori `1.32 KB`
@@ -68,7 +74,7 @@
 - **Performa (`5` pengukuran x `1` iterasi + `tracemalloc` terpisah)**:
   - Median: `300.54 ms` (`296.25-307.66 ms`)
   - Memori Puncak: `8,739.40 KB` (`8.53 MB`)
-- **Statistik Bebas-Perangkat (DP)**:
+- **Beban Kerja Algoritma (DP — Independen Perangkat)**:
   - Total state terbentuk (layer 0-7): `29,717`
   - Percobaan perluasan transisi (`attempted_extensions`): `439,824`
   - Label diterima termasuk penggantian: `71,068`
@@ -85,7 +91,7 @@
 - **Performa (`3` pengukuran x `1` iterasi + `tracemalloc` terpisah)**:
   - Median: `15,010.97 ms` (`15,009.41-15,052.22 ms`)
   - Memori Puncak: `3.55 KB`
-- **Statistik Bebas-Perangkat (DFS)**:
+- **Beban Kerja Algoritma (DFS — Independen Perangkat)**:
   - Rute parsial dievaluasi: `3,537,883`
   - Pemeriksaan kelayakan Eq. 16: `36,945,711`
 - **Rute Optimal**: `[0, 11, 4, 6, 15, 17, 16, 7, 0]` (identik 100% dengan Held-Karp)

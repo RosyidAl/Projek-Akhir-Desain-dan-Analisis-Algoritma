@@ -24,6 +24,7 @@ Membandingkan kualitas solusi dan efisiensi komputasi antara pendekatan heuristi
 | Luaran | Deskripsi | Tautan Langsung |
 | :--- | :--- | :--- |
 | **Artikel Ilmiah** | Naskah lengkap format JIP Polinema (IMRAD) | [`artikel/Artikel Kelompok 2 DAA.pdf`](./artikel/Artikel%20Kelompok%202%20DAA.pdf) |
+| **Template Jurnal JIP** | Template resmi Jurnal Informatika Polinema (`.docx`) | [`artikel/template JIP (Jurnal Informatika Polinema).docx`](./artikel/template%20JIP%20%28Jurnal%20Informatika%20Polinema%29.docx) |
 | **Slide Presentasi** | Materi presentasi akhir Kelompok 2 DAA | [`presentasi/PPT Kelompok 2 DAA.pdf`](./presentasi/PPT%20Kelompok%202%20DAA.pdf) |
 | **Hasil Pengujian** | Ringkasan benchmark, log mentah, & grafik 300 DPI | [`hasil pengujian/ringkasan_hasil_480menit_100ribu.md`](./hasil%20pengujian/ringkasan_hasil_480menit_100ribu.md) · [`figures/`](./hasil%20pengujian/figures/) |
 | **Jurnal Tujuan** | Laman resmi Jurnal Informatika Polinema (JIP) | [https://jurnal.polinema.ac.id/index.php/jip/](https://jurnal.polinema.ac.id/index.php/jip/) |
@@ -34,7 +35,7 @@ Membandingkan kualitas solusi dan efisiensi komputasi antara pendekatan heuristi
 
 | Direktori | Deskripsi |
 | :--- | :--- |
-| [`artikel/`](./artikel/) | Naskah artikel ilmiah final ([`Artikel Kelompok 2 DAA.pdf`](./artikel/Artikel%20Kelompok%202%20DAA.pdf)) |
+| [`artikel/`](./artikel/) | Naskah artikel ilmiah final ([`Artikel Kelompok 2 DAA.pdf`](./artikel/Artikel%20Kelompok%202%20DAA.pdf)) & template jurnal ([`template JIP (Jurnal Informatika Polinema).docx`](./artikel/template%20JIP%20%28Jurnal%20Informatika%20Polinema%29.docx)) |
 | [`presentasi/`](./presentasi/) | Slide presentasi proyek akhir ([`PPT Kelompok 2 DAA.pdf`](./presentasi/PPT%20Kelompok%202%20DAA.pdf)) |
 | [`hasil pengujian/`](./hasil%20pengujian/) | Ringkasan hasil, log benchmark, output JSON, dan grafik visualisasi ([`figures/`](./hasil%20pengujian/figures/)) |
 | [`data/`](./data/) | Dataset 18 simpul (depot + 17 POI), matriks jarak/waktu OSRM, biaya, dan skor AHP–SAW |

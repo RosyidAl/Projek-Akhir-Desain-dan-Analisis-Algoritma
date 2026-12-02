@@ -1,8 +1,12 @@
 # Final Project DAA — Optimasi Rute Wisata Surakarta (MCOP)
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B%20(Pure%20Stdlib)-3776AB?logo=python&logoColor=white)](#cara-menjalankan)
+[![Model](https://img.shields.io/badge/Model-MCOP%20%2F%20TTDP-0F766E)](#garis-besar--objektif-utama)
+[![Target Jurnal](https://img.shields.io/badge/Target%20Jurnal-JIP%20Polinema-1D4ED8)](https://jurnal.polinema.ac.id/index.php/jip/)
+
 Repositori proyek akhir mata kuliah **Desain dan Analisis Algoritma (DAA)** Kelompok 2, Program Studi Informatika, Fakultas Teknologi Informasi dan Sains Data (FATISDA), Universitas Sebelas Maret (UNS).
 
-**Target Jurnal Publikasi:** [Jurnal Informatika Polinema (JIP)](https://jurnal.polinema.ac.id/index.php/jip/) (ISSN: `2614-6371` | E-ISSN: `2407-070X`)
+> **Target Publikasi:** [Jurnal Informatika Polinema (JIP)](https://jurnal.polinema.ac.id/index.php/jip/) — ISSN: `2614-6371` | E-ISSN: `2407-070X`
 
 ---
 
@@ -17,10 +21,12 @@ Membandingkan kualitas solusi dan efisiensi komputasi antara pendekatan heuristi
 
 ## Luaran Utama
 
-* **Artikel Ilmiah:** [`artikel/Artikel Kelompok 2 DAA.pdf`](./artikel/Artikel%20Kelompok%202%20DAA.pdf)
-* **Slide Presentasi:** [`presentasi/PPT Kelompok 2 DAA.pdf`](./presentasi/PPT%20Kelompok%202%20DAA.pdf)
-* **Hasil Pengujian:** [`hasil pengujian/ringkasan_hasil_480menit_100ribu.md`](./hasil%20pengujian/ringkasan_hasil_480menit_100ribu.md) · [Grafik (`figures/`)](./hasil%20pengujian/figures/)
-* **Jurnal Tujuan:** [Jurnal Informatika Polinema (JIP)](https://jurnal.polinema.ac.id/index.php/jip/)
+| Luaran | Deskripsi | Tautan Langsung |
+| :--- | :--- | :--- |
+| **Artikel Ilmiah** | Naskah lengkap format JIP Polinema (IMRAD) | [`artikel/Artikel Kelompok 2 DAA.pdf`](./artikel/Artikel%20Kelompok%202%20DAA.pdf) |
+| **Slide Presentasi** | Materi presentasi akhir Kelompok 2 DAA | [`presentasi/PPT Kelompok 2 DAA.pdf`](./presentasi/PPT%20Kelompok%202%20DAA.pdf) |
+| **Hasil Pengujian** | Ringkasan benchmark, log mentah, & grafik 300 DPI | [`hasil pengujian/ringkasan_hasil_480menit_100ribu.md`](./hasil%20pengujian/ringkasan_hasil_480menit_100ribu.md) · [`figures/`](./hasil%20pengujian/figures/) |
+| **Jurnal Tujuan** | Laman resmi Jurnal Informatika Polinema (JIP) | [https://jurnal.polinema.ac.id/index.php/jip/](https://jurnal.polinema.ac.id/index.php/jip/) |
 
 ---
 
@@ -56,6 +62,8 @@ python src/algorithm/brute_force/run_brute_force.py
 
 ## Tim Penyusun (Kelompok 2)
 
-* **Rosyid Al Ansorri** (`rosyidalansorri@student.uns.ac.id`)
-* **Muhammad Haidar Amru** (`haidaramru@student.uns.ac.id`)
-* **Tunjung Irawan** (`tunjungirawan@student.uns.ac.id`)
+| Nama | Email |
+| :--- | :--- |
+| **Rosyid Al Ansorri** | `rosyidalansorri@student.uns.ac.id` |
+| **Muhammad Haidar Amru** | `haidaramru@student.uns.ac.id` |
+| **Tunjung Irawan** | `tunjungirawan@student.uns.ac.id` |

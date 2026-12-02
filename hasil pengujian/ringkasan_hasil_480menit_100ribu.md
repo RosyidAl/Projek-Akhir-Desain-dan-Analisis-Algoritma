@@ -22,10 +22,10 @@
 
 | Algoritma | POI | Skor ($Z_1$) | Gap $Z_1$ | Biaya ($Z_2$) | Waktu ($Z_3$) | Pengujian | Median (ms) | Min-Max (ms) | Memori Puncak | Metrik Machine-Independent | Valid |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
-| **Greedy-Score** | 4 | 375.72 | 41.42% | Rp 90.000 | 273.72 m | 5 x 1.000 | 0.03892 | 0.0389-0.0394 | 1.32 KB | 75 evaluasi kandidat | OK |
-| **Greedy-Time** | 5 | 465.36 | 27.45% | Rp 98.000 | 305.99 m | 5 x 1.000 | 0.04989 | 0.0492-0.0521 | 1.80 KB | 87 evaluasi kandidat | OK |
-| **Greedy-Cost** | 7 | 641.42 | 0.00% | Rp 88.000 | 435.21 m | 5 x 1.000 | 0.06087 | 0.0608-0.0619 | 1.86 KB | 108 evaluasi kandidat | OK |
-| **Greedy-Combined** *(Waktu & Biaya)* | 7 | 640.16 | 0.20% | Rp 89.500 | 431.89 m | 5 x 1.000 | 0.06866 | 0.0684-0.0704 | 1.88 KB | 108 evaluasi kandidat | OK |
+| **Greedy-Score** | 4 | 375.72 | 41.42% | Rp 90.000 | 273.72 m | 5 x 1.000 | 0.03892 | 0.0389-0.0394 | 1.32 KB | 75 cek kandidat | OK |
+| **Greedy-Time** | 5 | 465.36 | 27.45% | Rp 98.000 | 305.99 m | 5 x 1.000 | 0.04989 | 0.0492-0.0521 | 1.80 KB | 87 cek kandidat | OK |
+| **Greedy-Cost** | 7 | 641.42 | 0.00% | Rp 88.000 | 435.21 m | 5 x 1.000 | 0.06087 | 0.0608-0.0619 | 1.86 KB | 108 cek kandidat | OK |
+| **Greedy-Combined** *(Waktu & Biaya)* | 7 | 640.16 | 0.20% | Rp 89.500 | 431.89 m | 5 x 1.000 | 0.06866 | 0.0684-0.0704 | 1.88 KB | 108 cek kandidat | OK |
 | **Held-Karp (DP + Pareto)** | 7 | **641.42** | **0.00%** | **Rp 88.000** | **425.97 m** | 5 x 1 | **300.54** | 296.25-307.66 | **8,739.40 KB** *(8.53 MB)* | 29,717 state; 439,824 transisi; 22,023 label puncak | OK |
 | **Brute Force (DFS Pruning)** | 7 | **641.42** | **0.00%** | **Rp 88.000** | **425.97 m** | 3 x 1 | **15,010.97** | 15,009.41-15,052.22 | **3.55 KB** | 3,537,883 rute parsial; 36,945,711 cek Eq. 16 | OK |
 
@@ -43,25 +43,25 @@ Setiap varian diukur sebanyak **5 kali x 1.000 iterasi** (ditambah 1 kali ekseku
 - `Greedy-Combined`: **kombinasi efisiensi waktu dan biaya sekaligus** yang dinormalisasi terhadap batas masing-masing, yaitu $S_j / \left((t_{ij} + c_j)/T_{\max} + \text{VC}_{ij}/B_{\max}\right)$.
 
 1. **Greedy-Score**
-   - **Metrik**: 4 POI | $Z_1 = 375.72$ (Gap `41.42%`) | $Z_2 = \text{Rp }90.000$ | $Z_3 = 273.72$ m | `75` evaluasi
+   - **Metrik**: 4 POI | $Z_1 = 375.72$ (Gap `41.42%`) | $Z_2 = \text{Rp }90.000$ | $Z_3 = 273.72$ m | `75` cek kandidat
    - **Performa**: Median `0.03892 ms` (`0.0389-0.0394 ms`), Memori `1.32 KB`
    - **Rute**: `[0, 17, 1, 11, 16, 0]`
      `Stasiun Solo Balapan -> Pasar Gede Hardjonagoro -> Pura Mangkunegaran -> Masjid Raya Sheikh Zayed -> Benteng Vastenburg -> Stasiun Solo Balapan`
 
 2. **Greedy-Time**
-   - **Metrik**: 5 POI | $Z_1 = 465.36$ (Gap `27.45%`) | $Z_2 = \text{Rp }98.000$ | $Z_3 = 305.99$ m | `87` evaluasi
+   - **Metrik**: 5 POI | $Z_1 = 465.36$ (Gap `27.45%`) | $Z_2 = \text{Rp }98.000$ | $Z_3 = 305.99$ m | `87` cek kandidat
    - **Performa**: Median `0.04989 ms` (`0.0492-0.0521 ms`), Memori `1.80 KB`
    - **Rute**: `[0, 16, 17, 12, 11, 6, 0]`
      `Stasiun Solo Balapan -> Benteng Vastenburg -> Pasar Gede Hardjonagoro -> Keraton Kasunanan Surakarta Hadiningrat -> Masjid Raya Sheikh Zayed -> Museum Private Tumurun -> Stasiun Solo Balapan`
 
 3. **Greedy-Cost**
-   - **Metrik**: 7 POI | $Z_1 = 641.42$ (Gap `0.00%`) | $Z_2 = \text{Rp }88.000$ | $Z_3 = 435.21$ m (`+9.24 m`) | `108` evaluasi
+   - **Metrik**: 7 POI | $Z_1 = 641.42$ (Gap `0.00%`) | $Z_2 = \text{Rp }88.000$ | $Z_3 = 435.21$ m (`+9.24 m`) | `108` cek kandidat
    - **Performa**: Median `0.06087 ms` (`0.0608-0.0619 ms`), Memori `1.86 KB`
    - **Rute**: `[0, 17, 11, 16, 6, 15, 7, 4, 0]`
      `Stasiun Solo Balapan -> Pasar Gede Hardjonagoro -> Masjid Raya Sheikh Zayed -> Benteng Vastenburg -> Museum Private Tumurun -> Kampung Batik Kauman -> Monumen Pers Nasional -> Museum Lokananta -> Stasiun Solo Balapan`
 
 4. **Greedy-Combined (Gabungan Waktu & Biaya)**
-   - **Metrik**: 7 POI | $Z_1 = 640.16$ (Gap `0.20%`) | $Z_2 = \text{Rp }89.500$ | $Z_3 = 431.89$ m | `108` evaluasi
+   - **Metrik**: 7 POI | $Z_1 = 640.16$ (Gap `0.20%`) | $Z_2 = \text{Rp }89.500$ | $Z_3 = 431.89$ m | `108` cek kandidat
    - **Performa**: Median `0.06866 ms` (`0.0684-0.0704 ms`), Memori `1.88 KB`
    - **Rute**: `[0, 16, 17, 11, 6, 7, 4, 13, 0]`
      `Stasiun Solo Balapan -> Benteng Vastenburg -> Pasar Gede Hardjonagoro -> Masjid Raya Sheikh Zayed -> Museum Private Tumurun -> Monumen Pers Nasional -> Museum Lokananta -> Pasar Antik Triwindu -> Stasiun Solo Balapan`
@@ -92,7 +92,7 @@ Setiap varian diukur sebanyak **5 kali x 1.000 iterasi** (ditambah 1 kali ekseku
   - Median: `15,010.97 ms` (`15,009.41-15,052.22 ms`)
   - Memori Puncak: `3.55 KB`
 - **Metrik Machine-Independent (DFS)**:
-  - Rute parsial dievaluasi: `3,537,883`
+  - Rute parsial diperiksa: `3,537,883`
   - Pemeriksaan kelayakan Eq. 16: `36,945,711`
 - **Rute Optimal**: `[0, 11, 4, 6, 15, 17, 16, 7, 0]` (identik 100% dengan Held-Karp)
 
